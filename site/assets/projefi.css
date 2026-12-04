@@ -1,0 +1,65 @@
+/* Projefi Conseil — feuille commune (variables de charte, formulaires, accessibilité). */
+:root{
+  --pj-navy:#102739;--pj-navy-deep:#071B2D;--pj-grenat:#952C28;--pj-grenat-dark:#6E1F1C;
+  --pj-gold:#D3A472;--pj-ivory:#F4EEE3;--pj-cream:#FAF7F1;--pj-ink:#1F1716;--pj-muted:#5D5347;
+  --pj-serif:'Libre Baskerville',Georgia,'Times New Roman',serif;
+  --pj-sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --pj-radius:3px;
+}
+/* Fenêtres modales (fiches, baromètre) */
+.fm{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.fm[hidden]{display:none}
+.fm-bg{position:absolute;inset:0;background:rgba(7,27,45,.62);backdrop-filter:blur(3px)}
+.fm-box{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;background:#FFFFFF;border-radius:12px;padding:36px 34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:fmIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes fmIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fm-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#6A5F52;cursor:pointer}
+.fm-k{margin:0 0 8px;font-family:var(--pj-sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pj-grenat)}
+.fm-box h3{margin:0;font-family:var(--pj-serif)!important;font-weight:400!important;font-size:26px!important;line-height:1.2!important;color:var(--pj-ink)}
+.fm-th{margin:12px 0 22px;padding:12px 14px;background:var(--pj-cream);border-left:3px solid var(--pj-grenat);font-size:15px;color:var(--pj-ink)}
+.fm-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fm-g label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--pj-ink)}
+.fm-g input{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid #D9CCB8;border-radius:8px;background:#FFFFFF}
+.fm-g input:focus{outline:none;border-color:var(--pj-grenat)}
+.fm-go{margin-top:18px;width:100%;min-height:50px;border:0;border-radius:999px;background:var(--pj-grenat);color:#FFFFFF;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.fm-go:hover{background:var(--pj-grenat-dark)}
+.fm-go[disabled],#rdv-form button[disabled]{opacity:.7;cursor:progress}
+.fm-wa{display:block;margin-top:12px;text-align:center;font-size:14px;color:var(--pj-grenat);text-decoration:underline}
+.fm-ok{margin:16px 0 0;font-size:14px;color:#2E6B3A}
+.fm-err{margin:14px 0 0;font-size:14px;color:var(--pj-grenat)}
+.fm-err:empty{display:none}
+.pj-legal{margin:14px 0 0;font-size:12px;color:var(--pj-muted)}
+.pj-legal a{color:var(--pj-grenat)}
+.pj-fb a{color:inherit;text-decoration:underline;font-weight:600}
+@media(max-width:520px){.fm-g{grid-template-columns:1fr}.fm-box{padding:30px 20px 24px}}
+/* Champ piège antispam : invisible pour les visiteurs */
+.pj-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+/* Champs en erreur */
+[aria-invalid="true"]{border-color:var(--pj-grenat)!important;box-shadow:0 0 0 1px var(--pj-grenat)!important}
+/* Focus clavier visible partout */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--pj-gold)!important;outline-offset:3px!important}
+/* Lien d'évitement */
+.pj-skip{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 16px;background:var(--pj-navy-deep);color:#FFFFFF;border-radius:3px;font:600 14px var(--pj-sans);text-decoration:none}
+.pj-skip:focus{top:12px}
+/* Préférence système : mouvements réduits */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv,.pm-reveal,.ed-reveal,.hl-i,[class*="reveal"]{opacity:1!important;transform:none!important}
+}
+/* Cartes à retourner : utilisables au toucher (pas de survol sur écran tactile) */
+@media (hover:none){#atouts .fl:focus-within .fl-in,#atouts .fl.on .fl-in{transform:rotateY(180deg)}}
+
+#rdv-form[hidden],#rdv-ok[hidden],.fm-ok[hidden],.fm-go[hidden]{display:none!important}
+
+/* polices des champs */
+html body select,html body option,html body input,html body textarea,html body button{font-family:var(--pj-sans)!important}
+html body .asksig-mark,html body [style*="Cormorant"]{font-family:var(--pj-serif)!important}
+/* Très petits écrans (320-380 px) : grilles sur une colonne, sans débordement */
+@media (max-width:380px){
+  html body [style*="grid-template-columns: repeat(auto-fit, minmax("]{grid-template-columns:minmax(0,1fr)!important}
+  html body [style*="grid-template-columns:repeat(auto-fit,minmax("]{grid-template-columns:minmax(0,1fr)!important}
+  html body .pj80-grid,html body [class*="pj80"] > div{grid-template-columns:minmax(0,1fr)!important}
+  html body .pj80-card{min-width:0!important}
+}
+
+/* Si un script échoue, tout le contenu reste visible */
+.pj-safe .rv,.pj-safe .pm-reveal,.pj-safe .ed-reveal,.pj-safe .hl-i,.pj-safe [class*="reveal"]{opacity:1!important;transform:none!important}
