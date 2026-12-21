@@ -93,7 +93,7 @@
       busy(btn, true);
       send(payload).then(function (r) {
         busy(btn, false);
-        if (r.ok) { form.hidden = true; var ok = $('rdv-ok'); if (ok) { ok.hidden = false; ok.setAttribute('tabindex', '-1'); ok.focus(); } return; }
+        if (r.ok) { (window.dataLayer=window.dataLayer||[]).push({event:'formulaire_envoye',formulaire:'rendez-vous'}); form.hidden = true; var ok = $('rdv-ok'); if (ok) { ok.hidden = false; ok.setAttribute('tabindex', '-1'); ok.focus(); } return; }
         err.innerHTML = (r.offline ? 'Envoi automatique indisponible dans cet aperçu hors ligne.' :
           (r.message && /invalides|invalide|rapide|Trop|indisponible/.test(r.message) ? r.message : 'La transmission n’a pas abouti. Vos informations sont conservées : vous pouvez réessayer.')) +
           fallbackHtml(txt, subject);
@@ -150,7 +150,7 @@
       send({ type: 'fiche', nom: val(n), entreprise: val(s), email: val(m), telephone: val(p), formation: th, domaine: domaine,
              site_web: val(form.querySelector('input[name="site_web"]')) }).then(function (r) {
         busy(btn, false);
-        if (r.ok) { if (ok) ok.hidden = false; if (btn) btn.hidden = true; return; }
+        if (r.ok) { (window.dataLayer=window.dataLayer||[]).push({event:'formulaire_envoye',formulaire:'fiche'}); if (ok) ok.hidden = false; if (btn) btn.hidden = true; return; }
         err.innerHTML = (r.offline ? 'Envoi automatique indisponible dans cet aperçu hors ligne.' : 'La transmission n’a pas abouti. Vos informations sont conservées : vous pouvez réessayer.') +
           fallbackHtml(body(), 'Demande de fiche de formation : ' + th);
       });
@@ -198,7 +198,7 @@
       var txt = TXT[mode][0] + '\n\nNom : ' + val(n) + '\nEntreprise : ' + val(s) + '\nFonction : ' + val($('bm-f')) + '\nE-mail : ' + val(m);
       send({ type: mode, nom: val(n), entreprise: val(s), fonction: val($('bm-f')), email: val(m), site_web: val(form.querySelector('input[name="site_web"]')) }).then(function (r) {
         busy(b, false);
-        if (r.ok) { $('bm-ok').textContent = TXT[mode][3]; $('bm-ok').hidden = false; b.hidden = true; return; }
+        if (r.ok) { (window.dataLayer=window.dataLayer||[]).push({event:'formulaire_envoye',formulaire:mode}); $('bm-ok').textContent = TXT[mode][3]; $('bm-ok').hidden = false; b.hidden = true; return; }
         $('bm-err').innerHTML = (r.offline ? 'Envoi automatique indisponible dans cet aperçu hors ligne.' : 'La transmission n’a pas abouti. Vos informations sont conservées : vous pouvez réessayer.') + fallbackHtml(txt, TXT[mode][0]);
       });
     });
